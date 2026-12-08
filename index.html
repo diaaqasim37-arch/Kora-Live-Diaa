@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><meta name="description" content="Kora Live by Diaa Eddin Qasim — live football scores, fixtures, standings and favorites."><meta name="application-name" content="Kora Live – Diaa Edition"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Kora Live"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>Kora Live – Diaa Edition</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101d2e;--panel2:#14243a;--line:#263950;--muted:#91a4ba;--text:#f4f7fb;--green:#32d583;--gold:#f5c451;--red:#ff667a;--blue:#6ca9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#19365a 0,transparent 55%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:20px 15px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.ball{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#36d399,#087b61);display:grid;place-items:center;font-size:24px;box-shadow:0 8px 24px #0b8d6550}
+h1{font-size:23px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:3px}.credit{color:#8ba3bf;font-size:11px;margin-top:4px}
+.status{display:flex;align-items:center;gap:7px;background:#102b27;border:1px solid #1e5947;color:#9cf0c6;padding:8px 12px;border-radius:99px;font-size:12px}
+.dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 0 4px #32d58320}
+.toolbar,.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:19px 0 12px}
+button,select{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 13px;cursor:pointer}
+button:hover{filter:brightness(1.15)}button.active{background:#145b47;border-color:#238866}
+select{min-width:110px}.spacer{flex:1}
+.notice{background:#0d1a2a;border:1px solid var(--line);padding:11px 14px;border-radius:13px;color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:14px}
+.notice strong{color:var(--text)}.datebar{display:flex;justify-content:space-between;align-items:center;margin:14px 2px;color:var(--muted);font-size:12px;gap:10px;flex-wrap:wrap}
+.league{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:13px 0}
+.leaguehead{display:flex;align-items:center;gap:10px;padding:13px 15px;background:#13243a;border-bottom:1px solid var(--line);font-weight:700}
+.leaguehead small{margin-inline-start:auto;color:var(--muted);font-weight:400}
+.match{display:grid;grid-template-columns:1fr 94px 1fr;align-items:center;gap:9px;padding:15px;cursor:pointer;border-bottom:1px solid #1c2b40;transition:.15s}
+.match:hover{background:#172a40}.match:last-child{border-bottom:0}.team{display:flex;align-items:center;gap:8px;min-width:0;font-weight:650}.team.home{justify-content:flex-start}.team.away{justify-content:flex-end;text-align:end}
+.team span.name{overflow:hidden;text-overflow:ellipsis}.crest{width:28px;height:28px;flex:none;object-fit:contain}
+.score{text-align:center;font-size:21px;font-weight:850;letter-spacing:1px}.time{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:0;margin-top:4px}
+.live{color:var(--green)}.finished{color:var(--muted)}.scheduled{color:var(--gold)}
+.empty{padding:27px 15px;text-align:center;color:var(--muted);line-height:1.8}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:570px;font-size:13px}th,td{padding:11px 9px;border-bottom:1px solid #223249;text-align:center;white-space:nowrap}th{color:#a9bdd3;background:#13243a;font-weight:650}td:first-child,th:first-child{text-align:start;padding-inline-start:15px}.rank{color:var(--muted);width:35px}.teamcell{text-align:start!important;font-weight:650}.teamcell img{width:21px;height:21px;object-fit:contain;vertical-align:middle;margin-inline-end:7px}.pts{color:var(--green);font-weight:800}
+.overlay{position:fixed;inset:0;background:#020812c9;display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}.overlay.show{display:flex}
+.modal{background:#0e1b2b;border:1px solid #30445e;border-radius:20px 20px 14px 14px;width:min(820px,100%);max-height:91vh;overflow:auto;box-shadow:0 20px 80px #0009}
+.modalhead{position:sticky;top:0;background:#12243a;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);z-index:2}
+.modalbody{padding:16px}.close{font-size:20px;padding:4px 11px}.scoreboard{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center;padding:12px 0 19px}.bigteam{font-weight:700}.bigteam img{display:block;width:48px;height:48px;object-fit:contain;margin:0 auto 8px}.bigscore{font-size:32px;font-weight:900}.detailstatus{font-size:12px;margin-top:4px}
+.detailtabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}.detailtabs button{padding:8px 11px;font-size:12px}.detailcontent{padding-top:14px;min-height:120px}
+.statrow{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px;align-items:center;margin:13px 0;font-size:12px}.bar{height:7px;background:#253750;border-radius:10px;overflow:hidden;display:flex}.bar span:first-child{background:#6ca9ff}.bar span:last-child{background:#32d583}
+.lineups{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lineup{background:#14243a;border-radius:12px;padding:12px}.lineup h4{margin:0 0 9px;font-size:13px}.player{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #263950;font-size:12px;gap:8px}.muted{color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#143b30;border:1px solid #28785b;color:#c7ffe1;padding:12px 17px;border-radius:13px;z-index:20;display:none;max-width:90vw;text-align:center;box-shadow:0 8px 30px #0008}
+.footer{text-align:center;color:#71869e;font-size:11px;margin-top:23px;line-height:1.8}
+
+.toolbar{align-items:center;background:rgba(13,27,44,.72);border:1px solid #263950;padding:10px;border-radius:17px;backdrop-filter:blur(14px)}.leaguefilters{display:flex;gap:7px;flex:1;flex-wrap:wrap}.refreshbtn{white-space:nowrap}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#0d1a2a;border:1px solid var(--line);padding:6px;border-radius:15px;position:sticky;top:7px;z-index:5;box-shadow:0 8px 25px #0003}.tabs button{border:0;background:transparent;color:#9fb1c6}.tabs button.active{background:linear-gradient(135deg,#17684f,#124d43);color:#eafff5;box-shadow:0 5px 16px #0b765533}.favorite-btn{flex:none;border:1px solid #334b66;background:#152840;border-radius:9px;padding:5px 8px;color:#f5c451;font-size:15px;line-height:1}.match{grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr)}.source-note{font-size:11px;color:var(--muted);margin:7px 3px 14px}.teamname{display:inline-flex;align-items:center;gap:5px}.fav-empty{padding:30px;text-align:center;color:var(--muted)}.mini-tag{font-size:10px;color:#a8bdd4;border:1px solid #30445e;border-radius:99px;padding:3px 7px;margin-inline-start:5px}
+@media(max-width:540px){.toolbar{gap:7px}.leaguefilters{order:3;flex-basis:100%}.leaguefilters button{flex:1;padding:9px 7px;font-size:12px}.refreshbtn{margin-inline-start:auto}.tabs button{font-size:12px;padding:10px 5px}.match{grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr)}.favorite-btn{padding:4px 6px}}
+
+@media(max-width:540px){.wrap{padding:16px 10px 35px}h1{font-size:20px}.match{grid-template-columns:1fr 66px 1fr;padding:13px 9px;gap:4px}.team{font-size:12px;gap:5px}.crest{width:23px;height:23px}.score{font-size:18px}.lineups{grid-template-columns:1fr}.overlay{padding:0}.modal{max-height:94vh;border-radius:18px 18px 0 0}.status{font-size:11px}}
+
+/* Kora Live 3.1 — visual refresh inspired by the supplied mobile reference */
+:root{--bg:#090909;--panel:#191919;--panel2:#222;--line:#303030;--muted:#929292;--text:#f5f5f5;--green:#00c985;--gold:#e7c64a;--red:#ff4d61}
+body{background:#080808;color:#f4f4f4;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;padding:18px 14px 105px}
+.top{padding:3px 2px 15px;align-items:center}
+.brand{gap:10px}.ball{width:37px;height:37px;border-radius:50%;background:#102e27;box-shadow:none;color:#00d99a}
+h1{font-size:20px;letter-spacing:.2px}.sub{font-size:11px;color:#929292}.credit{font-size:9px;color:#686868}
+.status{background:#14251f;border:1px solid #244c3c;padding:6px 9px;font-size:10px}
+.toolbar{background:transparent;border:0;border-radius:0;padding:0;margin:5px 0 10px;gap:7px;box-shadow:none}
+.toolbar select{background:#1d1d1d;border:1px solid #353535;border-radius:9px;padding:8px 10px;font-size:11px;min-width:88px}
+.leaguefilters{gap:5px}.leaguefilters button{background:#1c1c1c;border:1px solid #333;border-radius:9px;padding:8px 10px;font-size:11px;color:#aaa}
+.leaguefilters button.active{background:#103c30;border-color:#087b59;color:#65edbd}
+.refreshbtn{font-size:11px;padding:8px 10px;background:#1c1c1c;border-color:#333}
+.notice{background:#151515;border:1px solid #292929;border-radius:10px;padding:8px 10px;font-size:10px;color:#999;margin:9px 0 11px}
+.notice strong{color:#d8d8d8}.notice button{font-size:10px;background:#202020;border-color:#383838}
+.tabs{position:fixed;z-index:30;left:0;right:0;bottom:0;top:auto;margin:0 auto;width:min(760px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));border:0;border-top:1px solid #2c2c2c;border-radius:17px 17px 0 0;background:rgba(17,17,17,.97);backdrop-filter:blur(18px);box-shadow:0 -8px 30px #0008}
+.tabs button{border:0;background:transparent;color:#777;border-radius:10px;padding:8px 4px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tabs button:before{font-size:18px;line-height:20px}
+.tabs button[data-view="matches"]:before{content:"▦"}
+.tabs button[data-view="standings"]:before{content:"▤"}
+.tabs button[data-view="favorites"]:before{content:"☆"}
+.tabs button.active{background:transparent;color:#00d18d;box-shadow:none}
+.datebar{background:#151515;border:1px solid #292929;border-radius:12px;padding:10px 12px;margin:12px 0;color:#b8b8b8;font-size:11px}
+.league{background:transparent;border:0;border-radius:0;margin:12px 0 17px;overflow:visible}
+.leaguehead{background:transparent;border:0;padding:8px 3px 10px;font-size:12px;color:#d4d4d4}
+.leaguehead small{color:#777}
+.match{position:relative;background:linear-gradient(145deg,#202020,#171717);border:1px solid #303030;border-radius:17px;margin:8px 0;padding:18px 12px;grid-template-columns:minmax(0,1fr) 82px minmax(0,1fr);gap:7px;box-shadow:0 7px 22px #0004}
+.match:hover{background:#242424}
+.team{font-size:12px;flex-wrap:wrap;justify-content:center!important;text-align:center!important;flex-direction:column;gap:7px}
+.team.home,.team.away{justify-content:center;text-align:center}
+.team .name{max-width:100%;font-size:11px;font-weight:650}
+.crest{width:42px;height:42px;object-fit:contain}
+.favorite-btn{position:absolute;top:8px;border:0;background:#292929;color:#e5c54e;border-radius:50%;width:26px;height:26px;padding:0;font-size:14px}
+.team.home .favorite-btn{left:9px}.team.away .favorite-btn{right:9px}
+.score{text-align:center;font-size:24px;font-weight:850;letter-spacing:1px}
+.time{font-size:10px;margin-top:8px;white-space:nowrap}
+.live{color:#00d18d}.scheduled{color:#d6bd62}.finished{color:#888}
+.source-note{font-size:9px;color:#666;text-align:center}
+.tablewrap{border:1px solid #303030;border-radius:14px;background:#171717}
+th{background:#222;color:#bbb}td,th{border-bottom-color:#303030}
+.overlay{background:#000d}.modal{background:#171717;border-color:#333}.modalhead{background:#202020;border-color:#333}
+.lineup{background:#222}.detailtabs{border-color:#333}
+.footer{padding-bottom:8px}
+@media(max-width:540px){
+ .wrap{padding:13px 10px 100px}.top{gap:8px}.status{max-width:145px}
+ .toolbar{display:flex;flex-wrap:wrap}.leaguefilters{flex:1;order:3;flex-basis:100%}
+ .leaguefilters button{font-size:10px;padding:8px 5px}
+ .match{padding:18px 8px;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);gap:4px}
+ .team{font-size:11px}.team .name{font-size:10px}.crest{width:39px;height:39px}
+ .score{font-size:22px}.favorite-btn{width:23px;height:23px}
+}
+
+
+.leaguefilters{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:2px 1px 9px;scrollbar-width:thin}
+.leaguefilters button{white-space:nowrap;flex:0 0 auto;font-size:11px;padding:8px 11px}
+.club-picker .club-tools{display:grid;grid-template-columns:1fr minmax(150px,38%);gap:8px;padding:12px}
+.club-tools input,.club-tools select{width:100%;min-width:0;background:#202020;border:1px solid #383838;border-radius:10px;padding:11px;color:#eee;font:inherit;font-size:12px}
+.club-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 12px 12px}
+.club-option{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;background:#202020;border:1px solid #303030;border-radius:11px;padding:8px}
+.club-identity{display:flex;align-items:center;gap:7px;min-width:0;font-size:11px;font-weight:600}
+.club-identity img{width:27px;height:27px;object-fit:contain;flex:none}
+.club-identity span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.club-add{padding:4px 9px;min-width:31px;border-radius:9px;color:#b8b8b8;background:#2c2c2c;border-color:#444;font-weight:800}
+.club-add.chosen{color:#f2d45c;border-color:#75632a;background:#342e19}
+.club-hint{padding:0 13px 13px;color:#888;font-size:10px}
+@media(max-width:540px){.club-grid{grid-template-columns:1fr}.club-picker .club-tools{grid-template-columns:1fr}.leaguefilters button{font-size:10px;padding:8px 9px}}
+
+
+.home-section{margin:16px 0 22px}
+.home-section-title{display:flex;align-items:center;gap:9px;padding:8px 4px 10px;color:#eee;font-size:14px}
+.home-section-title small{margin-inline-start:auto;color:#777;font-size:11px}
+.home-section:first-child .home-section-title strong{color:#ff6475}
+.home-section:nth-child(2) .home-section-title strong{color:#e6c45b}
+.home-section .empty{background:#171717;border:1px solid #2b2b2b;border-radius:13px;padding:18px 12px;color:#888;text-align:center;font-size:12px}
+.match .time{line-height:1.5;white-space:normal}
+
+
+/* Home competition tabs */
+.toolbar{display:flex;flex-direction:column;align-items:stretch;gap:9px}
+.toolbar .leaguefilters{order:2;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;display:flex;flex-wrap:nowrap;gap:7px;padding:7px 2px 11px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.toolbar .leaguefilters button{scroll-snap-align:start;flex:0 0 auto;border-radius:22px;padding:9px 13px;background:#1b1b1b;border:1px solid #343434;color:#bcbcbc;font-size:11px}
+.toolbar .leaguefilters button.active{background:#0c392d;border-color:#087d58;color:#75efbf}
+.toolbar .leaguefilters .live-count{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;margin-inline-start:4px;border-radius:20px;background:#d83c50;color:white;font-size:9px;font-weight:800}
+.toolbar #language{align-self:flex-start}
+.toolbar #refresh{position:absolute;top:17px;right:14px}
+html[dir=rtl] .toolbar #refresh{right:auto;left:14px}
+@media(max-width:540px){.toolbar #refresh{top:15px;right:10px}html[dir=rtl] .toolbar #refresh{right:auto;left:10px}}
+
+
+.tabs{grid-template-columns:repeat(6,minmax(72px,1fr));overflow-x:auto;justify-content:start}
+.tabs button{white-space:nowrap;min-width:72px;font-size:10px}
+#teams,#stats,#calendar{padding-bottom:18px}
+.club-option[hidden]{display:none}
+@media(max-width:540px){.tabs{grid-template-columns:repeat(6,minmax(76px,1fr));overflow-x:auto}.tabs button{font-size:9px;min-width:76px}}
+
+.ball{background-image:url('icons/icon-192.png');background-size:cover;background-position:center;color:transparent;font-size:0;border:1px solid #18583f}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="ball" role="img" aria-label="Kora Live app icon"></div><div><h1>Kora Live</h1><div class="sub">Diaa Edition • Live Football</div><div class="credit">Created by Diaa Eddin Qasim</div></div></div><div class="status"><span class="dot"></span><span id="connection" data-i="connecting">جارٍ الاتصال…</span></div></header>
+<div class="toolbar"><select id="language" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option></select><div class="leaguefilters" id="leagueFilters"></div><button id="refresh" class="refreshbtn" data-i="refresh">↻ تحديث الآن</button></div>
+<div class="notice"><strong data-i="liveTitle">تنبيهات الأهداف المباشرة:</strong> <span data-i="liveNote">يتحقق التطبيق من تغيّر النتيجة كل 60 ثانية أثناء التشغيل، ويصدر صوتاً وتنبيهاً عند اكتشاف هدف. هذا تحديث سريع بالاستطلاع وليس بثاً لحظياً مضموناً من مزوّد البيانات.</span> <button id="notify" style="padding:5px 9px;margin-inline-start:5px" data-i="enableNotify">تفعيل إشعارات المتصفح</button></div>
+<nav class="tabs" aria-label="Main navigation"><button class="active" data-view="matches">المباريات</button><button data-view="standings">الترتيب</button><button data-view="teams">الأندية واللاعبون</button><button data-view="stats">الهدافون والمقارنة</button><button data-view="calendar">التقويم</button><button data-view="favorites">المفضلة ★</button></nav>
+<div class="datebar"><span id="today"></span><span id="updated" data-i="notUpdated">لم يتم التحديث بعد</span></div>
+<section id="matches"><div class="empty" data-i="loading">جارٍ تحميل المباريات…</div></section>
+<section id="standings" hidden></section><section id="teams" hidden></section><section id="stats" hidden></section><section id="calendar" hidden></section><section id="favorites" hidden></section>
+<div class="footer"><span data-i="footer">كورة لايف — تابع فريقك لحظة بلحظة</span><br>Developed with passion by <strong>Diaa Eddin Qasim</strong></div>
+</main>
+<div class="overlay" id="overlay"><div class="modal"><div class="modalhead"><strong id="modalTitle">تفاصيل المباراة</strong><button class="close" id="close">✕</button></div><div class="modalbody" id="modalBody"></div></div></div><div class="toast" id="toast"></div>
+<script>
+const LEAGUES=[
+{id:'ucl',slug:'uefa.champions',name:{ar:'دوري أبطال أوروبا',en:'UEFA Champions League',de:'UEFA Champions League'},kind:'continental'},
+{id:'uel',slug:'uefa.europa',name:{ar:'الدوري الأوروبي',en:'UEFA Europa League',de:'UEFA Europa League'},kind:'continental'},
+{id:'uecl',slug:'uefa.europa.conf',name:{ar:'دوري المؤتمر الأوروبي',en:'UEFA Conference League',de:'UEFA Conference League'},kind:'continental'},
+{id:'epl',slug:'eng.1',name:{ar:'الدوري الإنجليزي الممتاز',en:'Premier League',de:'Premier League'},kind:'league'},
+{id:'facup',slug:'eng.fa',name:{ar:'كأس الاتحاد الإنجليزي',en:'FA Cup',de:'FA Cup'},kind:'cup'},
+{id:'eflcup',slug:'eng.league_cup',name:{ar:'كأس الرابطة الإنجليزية',en:'EFL Cup / Carabao Cup',de:'EFL Cup / Carabao Cup'},kind:'cup'},
+{id:'community',slug:'eng.charity',name:{ar:'درع المجتمع الإنجليزي',en:'FA Community Shield',de:'FA Community Shield'},kind:'cup'},
+{id:'efltrophy',slug:'eng.trophy',name:{ar:'كأس دوري الدرجة الإنجليزية (EFL Trophy)',en:'EFL Trophy',de:'EFL Trophy'},kind:'cup'},
+{id:'laliga',slug:'esp.1',name:{ar:'الدوري الإسباني',en:'LaLiga',de:'LaLiga'},kind:'league'},
+{id:'copa',slug:'esp.copa_del_rey',name:{ar:'كأس ملك إسبانيا',en:'Copa del Rey',de:'Copa del Rey'},kind:'cup'},
+{id:'supercopa',slug:'esp.super_cup',name:{ar:'كأس السوبر الإسباني',en:'Spanish Super Cup',de:'Spanischer Supercup'},kind:'cup'},
+{id:'bundesliga',slug:'ger.1',name:{ar:'الدوري الألماني',en:'Bundesliga',de:'Bundesliga'},kind:'league'},
+{id:'seriea',slug:'ita.1',name:{ar:'الدوري الإيطالي',en:'Serie A',de:'Serie A'},kind:'league'},
+{id:'coppa',slug:'ita.coppa_italia',name:{ar:'كأس إيطاليا',en:'Coppa Italia',de:'Coppa Italia'},kind:'cup'},
+{id:'ligue1',slug:'fra.1',name:{ar:'الدوري الفرنسي',en:'Ligue 1',de:'Ligue 1'},kind:'league'},
+{id:'eredivisie',slug:'ned.1',name:{ar:'الدوري الهولندي',en:'Eredivisie',de:'Eredivisie'},kind:'league'},
+{id:'primeira',slug:'por.1',name:{ar:'الدوري البرتغالي',en:'Primeira Liga',de:'Primeira Liga'},kind:'league'},
+{id:'mls',slug:'usa.1',name:{ar:'الدوري الأمريكي MLS',en:'Major League Soccer',de:'Major League Soccer'},kind:'league'},
+{id:'saudi',slug:'ksa.1',name:{ar:'الدوري السعودي',en:'Saudi Pro League',de:'Saudi Pro League'},kind:'league'},
+{id:'worldcup',slug:'fifa.world',name:{ar:'كأس العالم',en:'FIFA World Cup',de:'FIFA-Weltmeisterschaft'},kind:'national'},
+{id:'cwc',slug:'fifa.cwc',name:{ar:'كأس العالم للأندية',en:'FIFA Club World Cup',de:'FIFA Klub-Weltmeisterschaft'},kind:'continental'},
+{id:'libertadores',slug:'conmebol.libertadores',name:{ar:'كوبا ليبرتادوريس',en:'Copa Libertadores',de:'Copa Libertadores'},kind:'continental'}
+].map(l=>({...l,url:`https://site.api.espn.com/apis/site/v2/sports/soccer/${l.slug}/scoreboard`,stand:`https://site.api.espn.com/apis/v2/sports/soccer/${l.slug}/standings`,teams:`https://site.api.espn.com/apis/site/v2/sports/soccer/${l.slug}/teams`}));
+const T={
+ar:{liveNow:'المباريات المباشرة الآن',upcoming:'المباريات القادمة',noLiveNow:'لا توجد مباريات مباشرة حالياً',noUpcoming:'لا توجد مباريات قادمة مدرجة حالياً',app:'كورة لايف',subtitle:'تابع أهم الدوريات والكؤوس العالمية',connecting:'جارٍ الاتصال…',connected:'متصل • تحديث تلقائي',partial:'اتصال جزئي • بعض البيانات غير متاحة',offline:'تعذّر الاتصال بمصدر النتائج',all:'الكل',ucl:'دوري الأبطال',laliga:'الدوري الإسباني',refresh:'↻ تحديث الآن',liveTitle:'تنبيهات الأهداف المباشرة:',liveNote:'يتحقق التطبيق من تغيّر النتيجة كل 60 ثانية أثناء التشغيل، ويصدر صوتاً وتنبيهاً عند اكتشاف هدف. هذا تحديث سريع بالاستطلاع وليس بثاً لحظياً مضموناً من مزوّد البيانات.',enableNotify:'تفعيل إشعارات المتصفح',matchesTab:'المباريات',standingsTab:'جداول الترتيب',notUpdated:'لم يتم التحديث بعد',loading:'جارٍ تحميل المباريات…',noMatches:'لا توجد مباريات مدرجة حالياً.',ended:'انتهت',live:'مباشر',notStarted:'لم تبدأ',updated:'آخر تحديث',standUnavailable:'جدول الترتيب غير متاح حالياً من المصدر.',played:'لعب',won:'فاز',drawn:'تعادل',lost:'خسر',gf:'له',ga:'عليه',gd:'الفارق',pts:'النقاط',details:'تفاصيل المباراة',summary:'ملخص',stats:'الإحصائيات',lineups:'التشكيلة',commentary:'أحداث المباراة',noData:'لا تتوفر تفاصيل إضافية لهذه المباراة حالياً.',noLineup:'لم يتم نشر التشكيلة بعد.',noStats:'لا تتوفر إحصائيات بعد.',goal:'هدف!',goalMsg:'تم تسجيل هدف في مباراة',notification:'هدف جديد',permission:'تم تفعيل الإشعارات إن سمح المتصفح بذلك',close:'إغلاق',home:'صاحب الأرض',away:'الضيف',footer:'كورة لايف — تابع فريقك لحظة بلحظة',ht:'الشوط الأول',ft:'انتهت المباراة'},
+en:{liveNow:'Live now',upcoming:'Upcoming matches',noLiveNow:'No matches are live right now',noUpcoming:'No upcoming fixtures are currently listed',app:'Kora Live',subtitle:'Major leagues and cups worldwide',connecting:'Connecting…',connected:'Connected • Auto refresh',partial:'Partial connection • Some data unavailable',offline:'Could not reach score provider',all:'All',ucl:'Champions League',laliga:'LaLiga',refresh:'↻ Refresh now',liveTitle:'Live goal alerts:',liveNote:'The app checks for score changes every 60 seconds while open and plays a sound and notification when a goal is detected. This is fast polling, not guaranteed instant push from the data provider.',enableNotify:'Enable browser alerts',matchesTab:'Matches',standingsTab:'Standings',notUpdated:'Not updated yet',loading:'Loading matches…',noMatches:'No matches currently listed.',ended:'Finished',live:'LIVE',notStarted:'Not started',updated:'Last update',played:'P',won:'W',drawn:'D',lost:'L',gf:'GF',ga:'GA',gd:'GD',pts:'Pts',details:'Match details',summary:'Summary',stats:'Statistics',lineups:'Lineups',commentary:'Commentary',noData:'No further details are currently available.',noLineup:'Lineups have not been published yet.',noStats:'No statistics available yet.',goal:'Goal!',goalMsg:'A goal was scored in',notification:'New goal',permission:'Alerts enabled if permitted by your browser',close:'Close',home:'Home',away:'Away',footer:'Kora Live — follow your team, live',ht:'First half',ft:'Full time'},
+de:{liveNow:'Jetzt live',upcoming:'Kommende Spiele',noLiveNow:'Zurzeit keine Live-Spiele',noUpcoming:'Derzeit keine kommenden Spiele gelistet',app:'Kora Live',subtitle:'Top-Ligen und Pokalwettbewerbe weltweit',connecting:'Verbindung wird hergestellt…',connected:'Verbunden • automatische Aktualisierung',partial:'Teilweise verbunden • Daten fehlen',offline:'Ergebnisdienst nicht erreichbar',all:'Alle',ucl:'Champions League',laliga:'LaLiga',refresh:'↻ Jetzt aktualisieren',liveTitle:'Live-Toralarme:',liveNote:'Die App prüft alle 60 Sekunden auf Ergebnisänderungen und gibt bei einem erkannten Tor einen Ton und eine Benachrichtigung aus. Das ist schnelles Abrufen, kein garantiert sofortiger Push-Dienst.',enableNotify:'Browser-Benachrichtigungen aktivieren',matchesTab:'Spiele',standingsTab:'Tabelle',notUpdated:'Noch nicht aktualisiert',loading:'Spiele werden geladen…',noMatches:'Derzeit keine Spiele gelistet.',ended:'Beendet',live:'LIVE',notStarted:'Nicht begonnen',updated:'Letzte Aktualisierung',played:'Sp',won:'S',drawn:'U',lost:'N',gf:'Tore+',ga:'Tore-',gd:'Diff.',pts:'Pkt',details:'Spieldetails',summary:'Übersicht',stats:'Statistiken',lineups:'Aufstellungen',commentary:'Spielereignisse',noData:'Derzeit sind keine weiteren Details verfügbar.',noLineup:'Aufstellungen wurden noch nicht veröffentlicht.',noStats:'Noch keine Statistiken verfügbar.',goal:'Tor!',goalMsg:'Ein Tor im Spiel',notification:'Neues Tor',permission:'Benachrichtigungen aktiviert, sofern vom Browser erlaubt',close:'Schließen',home:'Heim',away:'Auswärts',footer:'Kora Live — Verfolge dein Team live',ht:'Erste Halbzeit',ft:'Abpfiff'}
+};
+Object.assign(T.ar,{favoritesTab:'المفضلة ★',favEmpty:'ما أضفت أي فريق للمفضلة بعد. اضغط ☆ بجانب الفريق لإضافته.',favRemove:'إزالة من المفضلة',favAdd:'إضافة للمفضلة',sourceLabel:'مصادر البيانات',sourceFallback:'مصدر احتياطي',sourcePrimary:'المصدر الأساسي'});
+Object.assign(T.en,{favoritesTab:'Favorites ★',favEmpty:'No favorite teams yet. Tap ☆ beside a team to add it.',favRemove:'Remove favorite',favAdd:'Add favorite',sourceLabel:'Data sources',sourceFallback:'Backup source',sourcePrimary:'Primary source'});
+Object.assign(T.de,{favoritesTab:'Favoriten ★',favEmpty:'Noch keine Favoriten. Tippe auf ☆ neben einem Team.',favRemove:'Aus Favoriten entfernen',favAdd:'Zu Favoriten hinzufügen',sourceLabel:'Datenquellen',sourceFallback:'Ersatzquelle',sourcePrimary:'Hauptquelle'});
+Object.assign(T.ar,{clubs:'اختيار الأندية',searchClubs:'ابحث عن نادٍ...',addClub:'إضافة',allCompetitions:'كل البطولات',selectLeague:'اختر البطولة',noTeams:'تعذّر تحميل قائمة الأندية حالياً',selectedClubs:'الأندية المختارة',competitions:'البطولات'});
+Object.assign(T.en,{clubs:'Choose clubs',searchClubs:'Search clubs...',addClub:'Add',allCompetitions:'All competitions',selectLeague:'Choose competition',noTeams:'Club list could not be loaded',selectedClubs:'Selected clubs',competitions:'Competitions'});
+Object.assign(T.de,{clubs:'Vereine auswählen',searchClubs:'Verein suchen...',addClub:'Hinzufügen',allCompetitions:'Alle Wettbewerbe',selectLeague:'Wettbewerb wählen',noTeams:'Vereinsliste derzeit nicht verfügbar',selectedClubs:'Ausgewählte Vereine',competitions:'Wettbewerbe'});
+const TEAM_NAMES={
+'Real Madrid':{ar:'ريال مدريد',de:'Real Madrid'},'FC Barcelona':{ar:'برشلونة',de:'FC Barcelona'},'Barcelona':{ar:'برشلونة',de:'FC Barcelona'},'Atletico Madrid':{ar:'أتلتيكو مدريد',de:'Atlético Madrid'},'Atlético Madrid':{ar:'أتلتيكو مدريد',de:'Atlético Madrid'},'Girona FC':{ar:'جيرونا',de:'Girona FC'},'Athletic Club':{ar:'أتلتيك بلباو',de:'Athletic Club'},'Athletic Bilbao':{ar:'أتلتيك بلباو',de:'Athletic Bilbao'},'Real Sociedad':{ar:'ريال سوسيداد',de:'Real Sociedad'},'Sevilla FC':{ar:'إشبيلية',de:'Sevilla FC'},'Valencia CF':{ar:'فالنسيا',de:'Valencia CF'},'Villarreal CF':{ar:'فياريال',de:'Villarreal CF'},'Villarreal':{ar:'فياريال',de:'Villarreal'},'Rayo Vallecano':{ar:'رايو فاييكانو',de:'Rayo Vallecano'},'Celta de Vigo':{ar:'سيلتا فيغو',de:'Celta Vigo'},'Alaves':{ar:'ديبورتيفو ألافيس',de:'Deportivo Alavés'},'Real Betis':{ar:'ريال بيتيس',de:'Real Betis'},'CA Osasuna':{ar:'أوساسونا',de:'CA Osasuna'},'Getafe CF':{ar:'خيتافي',de:'Getafe CF'},'Celta Vigo':{ar:'سيلتا فيغو',de:'Celta Vigo'},'Rayo Vallecano':{ar:'رايو فاييكانو',de:'Rayo Vallecano'},'RCD Mallorca':{ar:'ريال مايوركا',de:'RCD Mallorca'},'Deportivo Alaves':{ar:'ديبورتيفو ألافيس',de:'Deportivo Alavés'},'Espanyol':{ar:'إسبانيول',de:'Espanyol'},'Manchester City':{ar:'مانشستر سيتي',de:'Manchester City'},'Manchester United':{ar:'مانشستر يونايتد',de:'Manchester United'},'Liverpool':{ar:'ليفربول',de:'Liverpool'},'Arsenal':{ar:'أرسنال',de:'Arsenal'},'Chelsea':{ar:'تشيلسي',de:'Chelsea'},'Tottenham Hotspur':{ar:'توتنهام',de:'Tottenham Hotspur'},'Bayern Munich':{ar:'بايرن ميونخ',de:'Bayern München'},'Borussia Dortmund':{ar:'بوروسيا دورتموند',de:'Borussia Dortmund'},'Paris Saint-Germain':{ar:'باريس سان جيرمان',de:'Paris Saint-Germain'},'PSG':{ar:'باريس سان جيرمان',de:'PSG'},'Inter Milan':{ar:'إنتر ميلان',de:'Inter Mailand'},'AC Milan':{ar:'ميلان',de:'AC Mailand'},'Juventus':{ar:'يوفنتوس',de:'Juventus'},'Napoli':{ar:'نابولي',de:'Neapel'},'Benfica':{ar:'بنفيكا',de:'Benfica'},'Porto':{ar:'بورتو',de:'Porto'},'Ajax':{ar:'أياكس',de:'Ajax'},'Sporting CP':{ar:'سبورتينغ لشبونة',de:'Sporting Lissabon'},'Bayer Leverkusen':{ar:'باير ليفركوزن',de:'Bayer Leverkusen'}
+};
+Object.assign(TEAM_NAMES,{
+'Newcastle United':{ar:'نيوكاسل يونايتد',de:'Newcastle United'},'Aston Villa':{ar:'أستون فيلا',de:'Aston Villa'},'West Ham United':{ar:'وست هام يونايتد',de:'West Ham United'},'Brighton & Hove Albion':{ar:'برايتون',de:'Brighton & Hove Albion'},'Everton':{ar:'إيفرتون',de:'Everton'},'Fulham':{ar:'فولهام',de:'Fulham'},'Brentford':{ar:'برينتفورد',de:'Brentford'},'Crystal Palace':{ar:'كريستال بالاس',de:'Crystal Palace'},'Wolverhampton Wanderers':{ar:'وولفرهامبتون',de:'Wolverhampton Wanderers'},'Wolves':{ar:'وولفرهامبتون',de:'Wolves'},'Nottingham Forest':{ar:'نوتنغهام فورست',de:'Nottingham Forest'},'Leicester City':{ar:'ليستر سيتي',de:'Leicester City'},'Ipswich Town':{ar:'إيبسويتش تاون',de:'Ipswich Town'},'Burnley':{ar:'بيرنلي',de:'Burnley'},'Bournemouth':{ar:'بورنموث',de:'AFC Bournemouth'},'Sunderland':{ar:'سندرلاند',de:'Sunderland'},'Leeds United':{ar:'ليدز يونايتد',de:'Leeds United'},
+'RB Leipzig':{ar:'لايبزيغ',de:'RB Leipzig'},'Eintracht Frankfurt':{ar:'آينتراخت فرانكفورت',de:'Eintracht Frankfurt'},'VfB Stuttgart':{ar:'شتوتغارت',de:'VfB Stuttgart'},'Borussia Mönchengladbach':{ar:'بوروسيا مونشنغلادباخ',de:'Borussia Mönchengladbach'},'Wolfsburg':{ar:'فولفسبورغ',de:'VfL Wolfsburg'},'Freiburg':{ar:'فرايبورغ',de:'SC Freiburg'},'Werder Bremen':{ar:'فيردر بريمن',de:'Werder Bremen'},'Hoffenheim':{ar:'هوفنهايم',de:'TSG Hoffenheim'},'Mainz 05':{ar:'ماينز',de:'1. FSV Mainz 05'},'Union Berlin':{ar:'يونيون برلين',de:'1. FC Union Berlin'},
+'AS Roma':{ar:'روما',de:'AS Rom'},'Roma':{ar:'روما',de:'AS Rom'},'Lazio':{ar:'لاتسيو',de:'Lazio Rom'},'Atalanta':{ar:'أتالانتا',de:'Atalanta'},'Fiorentina':{ar:'فيورنتينا',de:'AC Florenz'},'Bologna':{ar:'بولونيا',de:'Bologna'},'Torino':{ar:'تورينو',de:'FC Turin'},'Udinese':{ar:'أودينيزي',de:'Udinese'},'Como':{ar:'كومو',de:'Como 1907'},
+'Olympique Marseille':{ar:'مارسيليا',de:'Olympique Marseille'},'Marseille':{ar:'مارسيليا',de:'Olympique Marseille'},'Olympique Lyonnais':{ar:'ليون',de:'Olympique Lyon'},'Lyon':{ar:'ليون',de:'Olympique Lyon'},'AS Monaco':{ar:'موناكو',de:'AS Monaco'},'Lille':{ar:'ليل',de:'OSC Lille'},'Nice':{ar:'نيس',de:'OGC Nizza'},'Rennes':{ar:'رين',de:'Stade Rennes'},
+'Club Brugge':{ar:'كلوب بروج',de:'Club Brügge'},'Celtic':{ar:'سيلتيك',de:'Celtic'},'Rangers':{ar:'رينجرز',de:'Rangers'},'Galatasaray':{ar:'غلطة سراي',de:'Galatasaray'},'Fenerbahce':{ar:'فنربخشة',de:'Fenerbahçe'},'Fenerbahçe':{ar:'فنربخشة',de:'Fenerbahçe'},'Shakhtar Donetsk':{ar:'شاختار دونيتسك',de:'Schachtar Donezk'},'Red Bull Salzburg':{ar:'ريد بول سالزبورغ',de:'FC Red Bull Salzburg'},
+'Atlético Paso':{ar:'أتلتيكو باسّو',de:'Atlético Paso'},'Sevilla':{ar:'إشبيلية',de:'Sevilla FC'}
+});
+function teamName(team){let raw=team?.team?.displayName||team?.team?.name||team?.displayName||team?.name||'—';let n=TEAM_NAMES[raw];return n?(lang==='ar'?n.ar:lang==='de'?(n.de||raw):raw):raw}
+let favorites=[];try{favorites=JSON.parse(localStorage.getItem('kora_favorites')||'[]');if(!Array.isArray(favorites))favorites=[]}catch(e){favorites=[]}
+let lang='ar',selected='all',view='matches',events={},standings={},lastScores={},currentEvent=null,detailData=null,detailTab='summary',poll=null,activeSource='ESPN';
+let clubCatalogue=[],clubSearch='',clubLeague='all',clubsLoaded=false;let selectedCompare=[];
+const $=id=>document.getElementById(id), tr=k=>T[lang][k]||k;
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderLeagueFilters(){
+ const box=$('leagueFilters');if(!box)return;
+ const countLive=id=>id==='all'?LEAGUES.reduce((n,l)=>n+(events[l.id]||[]).filter(e=>status(e).cls==='live').length,0):(events[id]||[]).filter(e=>status(e).cls==='live').length;
+ const chip=(id,label)=>`<button class="${selected===id?'active':''}" data-league="${id}">${label}${countLive(id)?` <span class="live-count">${countLive(id)}</span>`:''}</button>`;
+ box.innerHTML=chip('all',lang==='ar'?'كل البطولات':lang==='de'?'Alle':'All')+
+ LEAGUES.map(l=>chip(l.id,safe(l.name[lang]))).join('');
+ box.querySelectorAll('[data-league]').forEach(btn=>btn.onclick=()=>{
+  selected=btn.dataset.league;renderLeagueFilters();render();
+  if(view==='standings'){loadStandings();renderStandings()}
+ });
+}
+function setLang(l){lang=l;document.documentElement.lang=l;renderLeagueFilters();document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(e=>{let k=e.dataset.i;if(T[l][k])e.textContent=T[l][k]});$('today').textContent=new Intl.DateTimeFormat(l==='ar'?'ar':l==='de'?'de-DE':'en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());render();if(view==='standings')renderStandings();if(view==='favorites')renderFavorites();if(currentEvent)renderDetails();}
+$('language').addEventListener('change',e=>setLang(e.target.value));
+$('today').textContent=new Intl.DateTimeFormat('ar',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
+renderLeagueFilters();
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));hideAllViews();if(view==='standings'){loadStandings();renderStandings()}if(view==='favorites')renderFavorites();if(view==='teams')renderTeamsPage();if(view==='stats')renderStats();if(view==='calendar')renderCalendar()});
+$('refresh').onclick=()=>{loadScores();if(view==='standings')loadStandings()};
+$('notify').onclick=async()=>{if(!('Notification'in window)){toast('Notifications are not supported in this browser');return}let p=await Notification.requestPermission();toast(p==='granted'?tr('permission'):'Notification permission was not granted')};
+$('close').onclick=()=>{$('overlay').classList.remove('show');currentEvent=null};
+$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))$('overlay').classList.remove('show')});
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',4500)}
+function sound(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C();[660,880].forEach((f,i)=>{let o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.0001,c.currentTime+i*.16);g.gain.exponentialRampToValueAtTime(.13,c.currentTime+i*.16+.025);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+i*.16+.22);o.start(c.currentTime+i*.16);o.stop(c.currentTime+i*.16+.24)});}catch(e){}}
+function compOf(ev){return ev.competitions?.[0]||{}}
+function teams(ev){let c=compOf(ev),a=c.competitors||[];return {home:a.find(x=>x.homeAway==='home')||a[0]||{},away:a.find(x=>x.homeAway==='away')||a[1]||{}}}
+function status(ev){let s=compOf(ev).status?.type||ev.status?.type||{};if(s.state==='in')return {label:s.detail||s.shortDetail||tr('live'),cls:'live'};if(s.completed)return {label:tr('ended'),cls:'finished'};return {label:s.detail||s.shortDetail||tr('notStarted'),cls:'scheduled'}}
+function teamLogo(t){return t.team?.logo?`<img class="crest" src="${safe(t.team.logo)}" alt="" onerror="this.style.visibility='hidden'">`:'<span class="crest">⚽</span>'}
+function rawTeamName(t){return String(t?.team?.displayName||t?.team?.name||t?.displayName||t?.name||'—')}
+function localizedRawName(raw){let n=TEAM_NAMES[raw];return n?(lang==='ar'?n.ar:lang==='de'?(n.de||raw):raw):raw}
+function isFav(name){return favorites.includes(name)}
+function toggleFav(name){if(!name||name==='—')return;let was=isFav(name);favorites=was?favorites.filter(x=>x!==name):[...favorites,name];localStorage.setItem('kora_favorites',JSON.stringify(favorites));render();if(view==='favorites')renderFavorites();toast(was?tr('favRemove'):tr('favAdd'))}
+function eventHtml(ev,id){let {home,away}=teams(ev),st=status(ev),when=ev.date?new Date(ev.date).toLocaleTimeString(lang==='ar'?'ar':lang==='de'?'de-DE':'en-GB',{hour:'2-digit',minute:'2-digit'}):'',hn=teamName(home),an=teamName(away),league=LEAGUES.find(x=>x.id===id);
+let phase=st.cls==='live'?(st.label||tr('live')):st.cls==='finished'?tr('ended'):when||tr('notStarted');
+return `<article class="match" tabindex="0" role="button" aria-label="${safe(hn)} vs ${safe(an)}" data-event="${safe(ev.id)}" data-league="${id}">
+<div class="match-kicker" style="grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:7px;color:#929292;font-size:10px;margin:-4px 0 7px"><span>${league.kind==='cup'?'🏆':league.kind==='continental'?'🌍':league.kind==='national'?'🌐':'⚽'}</span><span>${safe(league.name[lang])}</span><span style="color:${st.cls==='live'?'#00d18d':'#777'}">• ${safe(phase)}</span></div>
+<div class="team home">${teamLogo(home)}<span class="name">${safe(hn)}</span><button class="favorite-btn" data-fav="${safe(rawTeamName(home))}" aria-label="${safe(tr(isFav(rawTeamName(home))?'favRemove':'favAdd'))}" title="${safe(tr(isFav(rawTeamName(home))?'favRemove':'favAdd'))}">${isFav(rawTeamName(home))?'★':'☆'}</button></div>
+<div class="score">${safe(home.score??'-')} : ${safe(away.score??'-')}<span class="time ${st.cls}">${st.cls==='live'?'● ':''}${safe(st.label)}${st.cls==='scheduled'?' • '+safe(localKickoff(ev)):''}</span></div>
+<div class="team away"><span class="name">${safe(an)}</span><button class="favorite-btn" data-fav="${safe(rawTeamName(away))}" aria-label="${safe(tr(isFav(rawTeamName(away))?'favRemove':'favAdd'))}" title="${safe(tr(isFav(rawTeamName(away))?'favRemove':'favAdd'))}">${isFav(rawTeamName(away))?'★':'☆'}</button>${teamLogo(away)}</div>
+</article>`}
+
+function kickoff(ev){return new Date(ev.date||compOf(ev).date||0).getTime()}
+function localKickoff(ev){let d=new Date(kickoff(ev));return Number.isFinite(d.getTime())?new Intl.DateTimeFormat(lang==='ar'?'ar':lang==='de'?'de-DE':'en-GB',{timeZone:'Europe/Berlin',weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).format(d):'—'}
+function render(){
+ let ids=selected==='all'?LEAGUES.map(x=>x.id):[selected],all=[];
+ ids.forEach(id=>(events[id]||[]).forEach(ev=>all.push({ev,id})));
+ const now=Date.now();
+ const live=all.filter(x=>status(x.ev).cls==='live').sort((a,b)=>kickoff(a.ev)-kickoff(b.ev));
+ const upcoming=all.filter(x=>status(x.ev).cls==='scheduled'&&kickoff(x.ev)>=now).sort((a,b)=>kickoff(a.ev)-kickoff(b.ev)).slice(0,30);
+ const section=(title,icon,items,empty)=>`<section class="home-section"><div class="home-section-title"><span>${icon}</span><strong>${title}</strong><small>${items.length}</small></div>${items.length?items.map(({ev,id})=>eventHtml(ev,id)).join(''):`<div class="empty">${empty}</div>`}</section>`;
+ let out=section(tr('liveNow'),'🔴',live,tr('noLiveNow'))+section(tr('upcoming'),'🗓️',upcoming,tr('noUpcoming'));
+ $('matches').innerHTML=out+`<div class="source-note">${safe(tr('sourceLabel'))}: ESPN scoreboard (primary + alternate ESPN host) · ${safe(activeSource)}</div>`;
+ document.querySelectorAll('#matches [data-event]').forEach(el=>{
+  let open=()=>openMatch(el.dataset.event,el.dataset.league);
+  el.onclick=e=>{if(e.target.closest('[data-fav]'))return;open()};
+  el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+ });
+ document.querySelectorAll('#matches [data-fav]').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFav(b.dataset.fav)});
+}
+
+function hideAllViews(){
+ ['matches','standings','favorites','teams','stats','calendar'].forEach(id=>$(id).hidden=view!==id);
+}
+async function renderTeamsPage(){
+ const el=$('teams');
+ if(!clubsLoaded)await loadClubCatalogue();
+ const list=clubCatalogue.slice(0,250);
+ el.innerHTML=`<section class="league"><div class="leaguehead">🏟️ ${lang==='ar'?'الأندية واللاعبون':lang==='de'?'Vereine & Spieler':'Clubs & Players'}</div><div class="club-tools"><input id="teamSearch" placeholder="${safe(tr('searchClubs'))}"><select id="teamLeague"><option value="all">${safe(tr('allCompetitions'))}</option>${LEAGUES.map(l=>`<option value="${l.id}">${safe(l.name[lang])}</option>`).join('')}</select></div><div id="teamDirectory" class="club-grid">${list.map(t=>`<button class="club-option" data-team="${safe(t.id)}" data-teamname="${safe(t.name)}" data-league="${t.league}"><span class="club-identity">${t.logo?`<img src="${safe(t.logo)}">`:''}<span>${safe(localizedRawName(t.name))}</span></span><span>›</span></button>`).join('')}</div><div id="teamDetail"></div></section>`;
+ const filter=()=>{let q=$('teamSearch').value.toLowerCase(),l=$('teamLeague').value;document.querySelectorAll('#teamDirectory [data-team]').forEach(b=>b.hidden=(l!=='all'&&b.dataset.league!==l)||!b.dataset.teamname.toLowerCase().includes(q))};
+ $('teamSearch').oninput=filter;$('teamLeague').onchange=filter;
+ el.querySelectorAll('[data-team]').forEach(b=>b.onclick=()=>loadTeamProfile(b.dataset.team,b.dataset.teamname,b.dataset.league));
+}
+async function loadTeamProfile(id,name,leagueId){
+ const target=$('teamDetail');target.innerHTML=`<div class="empty">${safe(tr('loading'))}</div>`;
+ const l=LEAGUES.find(x=>x.id===leagueId);
+ try{
+  const data=await getJSON(`https://site.api.espn.com/apis/site/v2/sports/soccer/${l.slug}/teams/${encodeURIComponent(id)}?enable=roster`);
+  const team=data.team||data;
+  const athletes=team.athletes||data.athletes||[];
+  target.innerHTML=`<div class="league"><div class="leaguehead">${team.logos?.[0]?.href?`<img src="${safe(team.logos[0].href)}" style="width:34px;vertical-align:middle">`:''} ${safe(localizedRawName(team.displayName||name))}</div><p class="club-hint">${safe(team.location||'')} ${safe(team.nickname||'')}</p><h4>${lang==='ar'?'اللاعبون':'Players'} (${athletes.length})</h4><div class="club-grid">${athletes.map(a=>`<div class="club-option"><span>${safe(a.fullName||a.displayName||a.name||'—')}</span><small>${safe(a.position?.abbreviation||'')}</small></div>`).join('')||`<div class="empty">${safe(tr('noData'))}</div>`}</div></div>`;
+ }catch(e){target.innerHTML=`<div class="empty">${safe(tr('noData'))}</div>`}
+}
+function renderCalendar(){
+ let all=LEAGUES.flatMap(l=>(events[l.id]||[]).map(ev=>({ev,l}))).filter(x=>kickoff(x.ev)>=Date.now()).sort((a,b)=>kickoff(a.ev)-kickoff(b.ev)).slice(0,100);
+ $('calendar').innerHTML=`<section class="league"><div class="leaguehead">🗓️ ${lang==='ar'?'تقويم المباريات القادمة':lang==='de'?'Spielkalender':'Match calendar'}</div>${all.length?all.map(({ev,l})=>`<div class="club-option" style="margin:7px 0"><span>${safe(l.name[lang])}<br><b>${safe(teamName(teams(ev).home))} — ${safe(teamName(teams(ev).away))}</b></span><small>${safe(localKickoff(ev))}</small></div>`).join(''):`<div class="empty">${safe(tr('noUpcoming'))}</div>`}</section>`;
+}
+function renderStats(){
+ let rows=[];
+ LEAGUES.forEach(l=>(events[l.id]||[]).forEach(ev=>{
+  let c=compOf(ev),leaders=c.leaders||ev.leaders||[];
+  leaders.forEach(group=>(group.leaders||[]).forEach(x=>rows.push({name:x.athlete?.displayName||x.athlete?.fullName||'—',team:x.team?.displayName||'',value:x.value??x.displayValue??'',category:group.displayName||group.name||'Top'})));
+ }));
+ let teams=[...new Set(favorites)].slice(0,2);
+ $('stats').innerHTML=`<section class="league"><div class="leaguehead">🔔 ${lang==='ar'?'التنبيهات الذكية':'Smart alerts'}</div><div class="club-option"><span>${lang==='ar'?'تنبيه عند تسجيل هدف أو تغيّر النتيجة':'Alert on goals and score changes'}</span><button class="club-add" id="smartNotify">${lang==='ar'?'تفعيل الإشعارات':'Enable notifications'}</button></div><p class="club-hint">${lang==='ar'?'يجب السماح بإشعارات المتصفح. تعمل التنبيهات أثناء بقاء الموقع مفتوحاً وتحديث البيانات.':'Allow browser notifications. Alerts run while the site remains open and data refreshes.'}</p></section>
+ <section class="league"><div class="leaguehead">🏅 ${lang==='ar'?'الهدافون والإحصائيات':'Top scorers & stats'}</div>${rows.length?rows.slice(0,30).map((r,i)=>`<div class="club-option"><b>${i+1}. ${safe(r.name)}</b><span>${safe(r.team)} · ${safe(String(r.value))}</span></div>`).join(''):`<div class="empty">${lang==='ar'?'بيانات الهدافين غير متاحة من مصدر النتائج حالياً':'Scorer data is not provided by the current feed'}</div>`}</section>
+ <section class="league"><div class="leaguehead">⚖️ ${lang==='ar'?'مقارنة الأندية المفضلة':'Favorite club comparison'}</div>${teams.length===2?`<div class="club-option"><b>${safe(localizedRawName(teams[0]))}</b><span>VS</span><b>${safe(localizedRawName(teams[1]))}</b></div>`:`<div class="empty">${lang==='ar'?'أضف ناديين على الأقل إلى المفضلة لإظهار المقارنة':'Add at least two clubs to favorites to compare'}</div>`}</section>`;
+if($('smartNotify'))$('smartNotify').onclick=async()=>{if(!('Notification'in window)){toast(tr('noData'));return}let permission=await Notification.requestPermission();toast(permission==='granted'?(lang==='ar'?'تم تفعيل الإشعارات':'Notifications enabled'):(lang==='ar'?'لم يتم السماح بالإشعارات':'Notifications not enabled'))};
+}
+function collectTeams(payload,league){
+ let out=[],seen=new Set();
+ function walk(x){
+  if(!x||typeof x!=='object')return;
+  if(Array.isArray(x)){x.forEach(walk);return}
+  let t=x.team&&typeof x.team==='object'?x.team:x;
+  if((t.id||t.uid)&& (t.displayName||t.name)){
+   let id=String(t.id||t.uid),name=String(t.displayName||t.name);
+   if(!seen.has(id)){seen.add(id);out.push({id,name,logo:t.logos?.[0]?.href||t.logo||'',league:league.id,leagueName:league.name[lang]})}
+  }
+  Object.values(x).forEach(v=>{if(v&&typeof v==='object')walk(v)});
+ }
+ walk(payload);return out;
+}
+async function loadClubCatalogue(){
+ if(clubsLoaded)return;
+ let sourceLeagues=LEAGUES.filter(l=>['league','cup','continental'].includes(l.kind));
+ let results=await Promise.allSettled(sourceLeagues.map(l=>getJSON(l.teams)));
+ let all=[];
+ results.forEach((r,i)=>{if(r.status==='fulfilled')all.push(...collectTeams(r.value,sourceLeagues[i]))});
+ let seen=new Set();clubCatalogue=all.filter(t=>{let k=t.name.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>a.name.localeCompare(b.name));
+ clubsLoaded=true;renderFavorites();
+}
+function renderFavorites(){
+ let all=LEAGUES.flatMap(l=>(events[l.id]||[]).map(ev=>({ev,id:l.id})));
+ let found=all.filter(({ev})=>{let t=teams(ev);return favorites.includes(rawTeamName(t.home))||favorites.includes(rawTeamName(t.away))});
+ let q=clubSearch.toLocaleLowerCase();
+ let pool=clubCatalogue.filter(t=>(clubLeague==='all'||t.league===clubLeague)&&(!q||t.name.toLocaleLowerCase().includes(q)||localizedRawName(t.name).toLocaleLowerCase().includes(q)));
+ let chosen=favorites.map(n=>{let t=clubCatalogue.find(x=>x.name===n);return t||{name:n,logo:''}});
+ let directory=`<section class="league club-picker"><div class="leaguehead">☆ ${safe(tr('clubs'))}<small>${clubCatalogue.length}</small></div>
+ <div class="club-tools"><input id="clubSearch" type="search" placeholder="${safe(tr('searchClubs'))}" value="${safe(clubSearch)}"><select id="clubLeague"><option value="all">${safe(tr('allCompetitions'))}</option>${LEAGUES.map(l=>`<option value="${l.id}" ${clubLeague===l.id?'selected':''}>${safe(l.name[lang])}</option>`).join('')}</select></div>
+ <div class="club-grid">${pool.slice(0,250).map(t=>`<div class="club-option"><span class="club-identity">${t.logo?`<img src="${safe(t.logo)}" alt="">`:''}<span>${safe(localizedRawName(t.name))}</span></span><button class="club-add ${isFav(t.name)?'chosen':''}" data-club="${safe(t.name)}">${isFav(t.name)?'★':'+'}</button></div>`).join('')||`<div class="empty">${clubCatalogue.length?tr('noMatches'):tr('noTeams')}</div>`}</div>
+ <div class="club-hint">${safe(tr('selectedClubs'))}: ${favorites.length}</div></section>`;
+ let selectedHtml=chosen.length?`<section class="league"><div class="leaguehead">★ ${safe(tr('favoritesTab'))}<small>${chosen.length}</small></div><div class="club-grid">${chosen.map(t=>`<div class="club-option"><span class="club-identity">${t.logo?`<img src="${safe(t.logo)}" alt="">`:''}<span>${safe(localizedRawName(t.name))}</span></span><button class="club-add chosen" data-unfav="${safe(t.name)}">★</button></div>`).join('')}</div></section>`:`<div class="empty">${safe(tr('favEmpty'))}</div>`;
+ let matches=found.length?found.map(({ev,id})=>`<section class="league"><div class="leaguehead">${safe(LEAGUES.find(l=>l.id===id).name[lang])}</div>${eventHtml(ev,id)}</section>`).join(''):'';
+ $('favorites').innerHTML=directory+selectedHtml+matches;
+ $('clubSearch').oninput=e=>{clubSearch=e.target.value;let pos=e.target.selectionStart;renderFavorites();let el=$('clubSearch');el.focus();el.setSelectionRange(pos,pos)};
+ $('clubLeague').onchange=e=>{clubLeague=e.target.value;renderFavorites()};
+ document.querySelectorAll('[data-club]').forEach(b=>b.onclick=()=>toggleFav(b.dataset.club));
+ document.querySelectorAll('[data-unfav]').forEach(b=>b.onclick=()=>toggleFav(b.dataset.unfav));
+ document.querySelectorAll('#favorites [data-event]').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-fav]'))return;openMatch(el.dataset.event,el.dataset.league)});
+ document.querySelectorAll('#favorites [data-fav]').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFav(b.dataset.fav)});
+ if(!clubsLoaded)loadClubCatalogue();
+}
+async function getJSON(url){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+ try{
+  const response=await fetch(url+(url.includes('?')?'&':'?')+'_ts='+Date.now(),{
+   method:'GET',mode:'cors',cache:'no-store',headers:{'Accept':'application/json'},signal:controller.signal
+  });
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const type=response.headers.get('content-type')||'';
+  if(type&&!/json/i.test(type))throw new Error('Invalid content type');
+  return await response.json();
+ }finally{clearTimeout(timer)}
+}
+async function getLeagueScoreboard(league){
+ const primary=league.url;
+ const backup=primary.replace('https://site.api.espn.com/','https://site.web.api.espn.com/');
+ try{
+  const data=await getJSON(primary);
+  if(!Array.isArray(data.events))throw new Error('No events array');
+  return {data,source:'ESPN'};
+ }catch(firstError){
+  const data=await getJSON(backup);
+  if(!Array.isArray(data.events))throw firstError;
+  return {data,source:'ESPN backup'};
+ }
+}
+function scoreKey(ev){let t=teams(ev);return `${t.home.score??'-'}:${t.away.score??'-'}`}
+function detectGoals(id,arr){arr.forEach(ev=>{let k=id+':'+ev.id,now=scoreKey(ev),old=lastScores[k];if(old&&old!==now&&status(ev).cls!=='scheduled'){let {home,away}=teams(ev),msg=`${teamName(home)} ${home.score??0} - ${away.score??0} ${teamName(away)}`;sound();toast(`${tr('goal')} ⚽ ${msg}`);if('Notification'in window&&Notification.permission==='granted')new Notification(tr('notification'),{body:msg,tag:k});}lastScores[k]=now;})}
+// Providers: ESPN is the structured primary feed; SportScore and TheSportsDB are independent best-effort fallbacks.
+async function fetchSportScore(){let j=await getJSON('https://sportscore.com/api/widget/matches/?sport=football&limit=100');let rows=Array.isArray(j)?j:(j.matches||j.data||j.events||[]);return rows}
+async function fetchSportsDB(){let d=new Date().toISOString().slice(0,10),leagues=['UEFA Champions League','Spanish La Liga'];let rs=await Promise.allSettled(leagues.map(n=>getJSON('https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d='+d+'&s=Soccer&l='+encodeURIComponent(n))));return rs.flatMap((r,i)=>r.status==='fulfilled'?(r.value.events||[]).map(e=>({...e,_leagueHint:leagues[i]})):[])}
+function normalizeBackup(row,id,provider){let home=row.homeTeam||row.home||row.strHomeTeam||row.participants?.[0]||{},away=row.awayTeam||row.away||row.strAwayTeam||row.participants?.[1]||{};let hn=typeof home==='string'?home:(home.name||home.strTeam||home.displayName||'Home'),an=typeof away==='string'?away:(away.name||away.strTeam||away.displayName||'Away');let hs=row.homeScore??row.intHomeScore??row.home_score??row.score?.home??row.scores?.home,as=row.awayScore??row.intAwayScore??row.away_score??row.score?.away??row.scores?.away;let rawStatus=String(row.status||row.strStatus||row.state||'');let state=/live|in.?play|progress/i.test(rawStatus)?'in':/finish|ended|ft/i.test(rawStatus)?'post':'pre';return {id:String(row.id||row.idEvent||row.match_id||provider+'-'+id+'-'+hn+'-'+an),date:row.date||row.dateEvent||row.start_time||row.startDate,_league:String(row._leagueHint||row.strLeague||row.league?.name||''),competitions:[{competitors:[{homeAway:'home',score:hs??'-',team:{name:hn,displayName:hn,logo:home.badge||home.logo||home.strTeamBadge}},{homeAway:'away',score:as??'-',team:{name:an,displayName:an,logo:away.badge||away.logo||away.strTeamBadge}}],status:{type:{state,completed:state==='post',detail:rawStatus||'Scheduled'}}}],_provider:provider}}
+async function loadScores(){
+ if(window.__koraLoading)return;
+ window.__koraLoading=true;
+ const connection=$('connection');
+ connection.textContent=lang==='ar'?'جارٍ فحص الاتصال…':lang==='de'?'Verbindung wird geprüft…':'Checking connection…';
+ connection.parentElement.style.color='#e8ca73';
+ const queue=[...LEAGUES],results=[];
+ async function worker(){
+  while(queue.length){
+   const league=queue.shift();
+   try{const result=await getLeagueScoreboard(league);results.push({league,...result});}
+   catch(error){results.push({league,error});}
+  }
+ }
+ await Promise.all(Array.from({length:4},()=>worker()));
+ let ok=0,backupCount=0;
+ results.forEach(r=>{
+  if(r.data&&Array.isArray(r.data.events)){
+   events[r.league.id]=r.data.events;
+   detectGoals(r.league.id,events[r.league.id]);
+   ok++;if(r.source!=='ESPN')backupCount++;
+  }else{
+   events[r.league.id]=[];
+  }
+ });
+ activeSource=backupCount?`ESPN + ${backupCount} backup`:'ESPN';
+ renderLeagueFilters();render();
+ if(view==='favorites')renderFavorites();if(view==='calendar')renderCalendar();if(view==='stats')renderStats();
+ if(ok===0){
+  connection.textContent=lang==='ar'?'فشل الاتصال بالمصادر — افتح الموقع عبر Chrome وتحقق من الإنترنت':lang==='de'?'Keine Verbindung — Internet/Chrome prüfen':'Connection failed — check internet and open in Chrome';
+  connection.parentElement.style.color='#ff9aaa';
+ }else{
+  connection.textContent=lang==='ar'?`متصل • ${ok}/${LEAGUES.length} بطولة`:lang==='de'?`Verbunden • ${ok}/${LEAGUES.length} Wettbewerbe`:`Connected • ${ok}/${LEAGUES.length} competitions`;
+  connection.parentElement.style.color=ok===LEAGUES.length?'#9cf0c6':'#e8ca73';
+ }
+ $('updated').textContent=tr('updated')+': '+new Date().toLocaleTimeString(lang==='ar'?'ar':lang==='de'?'de-DE':'en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'});
+ if(currentEvent)refreshOpenDetail();
+ window.__koraLoading=false;
+}
+function flattenStandings(json){let rows=[];function walk(node){if(!node)return;if(Array.isArray(node)){node.forEach(walk);return}if(node.team||node.stats){rows.push(node);return}Object.values(node).forEach(v=>{if(typeof v==='object')walk(v)})}walk(json.children||json.standings||json);return rows}
+async function loadStandings(){let ids=selected==='all'?LEAGUES.map(x=>x.id):[selected];await Promise.all(ids.map(async id=>{try{standings[id]=await getJSON(LEAGUES.find(l=>l.id===id).stand)}catch(e){standings[id]=null}}));renderStandings()}
+function statValue(row,names){let stats=row.stats||[];for(let s of stats)if(names.includes(s.name)||names.includes(s.abbreviation))return s.displayValue??s.value;return '-'}
+function renderStandings(){let ids=selected==='all'?LEAGUES.map(x=>x.id):[selected],out='';ids.forEach(id=>{let l=LEAGUES.find(x=>x.id===id),raw=standings[id],rows=raw?flattenStandings(raw):[];out+=`<section class="league"><div class="leaguehead">${l.kind==='cup'?'🏆':l.kind==='continental'?'🌍':l.kind==='national'?'🌐':'⚽'} ${safe(l.name[lang])}</div>`;if(!rows.length){out+=`<div class="empty">${tr('standUnavailable')}</div>`}else{out+=`<div class="tablewrap"><table><thead><tr><th>#</th><th>${lang==='ar'?'الفريق':lang==='de'?'Team':'Team'}</th><th>${tr('played')}</th><th>${tr('won')}</th><th>${tr('drawn')}</th><th>${tr('lost')}</th><th>${tr('gf')}</th><th>${tr('ga')}</th><th>${tr('gd')}</th><th>${tr('pts')}</th></tr></thead><tbody>`;rows.forEach((r,i)=>{let t=r.team||{},s=r.stats||[],v=n=>statValue(r,n);out+=`<tr><td class="rank">${i+1}</td><td class="teamcell">${t.logo?`<img src="${safe(t.logo)}" alt="">`:''}${safe(teamName({team:t}))}</td><td>${v(['gamesPlayed','GP'])}</td><td>${v(['wins','W'])}</td><td>${v(['ties','draws','D'])}</td><td>${v(['losses','L'])}</td><td>${v(['pointsFor','GF'])}</td><td>${v(['pointsAgainst','GA'])}</td><td>${v(['pointDifferential','GD'])}</td><td class="pts">${v(['points','PTS'])}</td></tr>`});out+='</tbody></table></div>'}out+='</section>'});$('standings').innerHTML=out}
+async function openMatch(id,league){currentEvent={id,league};detailTab='summary';$('overlay').classList.add('show');$('modalTitle').textContent=tr('details');$('modalBody').innerHTML=`<div class="empty">${tr('loading')}</div>`;await refreshOpenDetail()}
+async function refreshOpenDetail(){if(!currentEvent)return;let league=LEAGUES.find(l=>l.id===currentEvent.league);let url=`https://site.api.espn.com/apis/site/v2/sports/soccer/${league?.slug||'uefa.champions'}/summary?event=${encodeURIComponent(currentEvent.id)}`;try{detailData=await getJSON(url);renderDetails()}catch(e){$('modalBody').innerHTML=`<div class="empty">${tr('noData')}</div>`}}
+function renderDetails(){if(!currentEvent)return;let ev=(events[currentEvent.league]||[]).find(e=>e.id===currentEvent.id),{home,away}=ev?teams(ev):{home:{},away:{}},st=ev?status(ev):{label:'',cls:''};let tabs=[['summary',tr('summary')],['stats',tr('stats')],['lineups',tr('lineups')],['commentary',tr('commentary')]];
+let html=`<div class="scoreboard"><div class="bigteam">${teamLogo(home)}${safe(teamName(home))}</div><div><div class="bigscore">${safe(home.score??'-')} - ${safe(away.score??'-')}</div><div class="detailstatus ${st.cls}">${safe(st.label)}</div></div><div class="bigteam">${teamLogo(away)}${safe(teamName(away))}</div></div><div class="detailtabs">${tabs.map(([k,n])=>`<button data-detail="${k}" class="${detailTab===k?'active':''}">${n}</button>`).join('')}</div><div class="detailcontent">${detailContent()}</div>`;
+$('modalBody').innerHTML=html;document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{detailTab=b.dataset.detail;renderDetails()})}
+function detailContent(){let d=detailData||{};if(detailTab==='summary'){let comps=d.header?.competitions?.[0],venue=comps?.venue?.fullName||d.gameInfo?.venue?.fullName;return `<p class="muted">${safe(d.leagues?.[0]?.name||'')}</p>${venue?`<p>🏟️ ${safe(venue)}</p>`:''}${d.gameInfo?.attendance?`<p>👥 ${safe(d.gameInfo.attendance)}</p>`:''}<p class="muted">${tr('noData')}</p>`}
+if(detailTab==='stats'){let groups=d.boxscore?.players||[],stats=d.boxscore?.teams||[];if(!stats.length)return `<div class="empty">${tr('noStats')}</div>`;return stats.map(team=>`<h4>${safe(team.team?.displayName||'')}</h4>${(team.statistics||[]).map(s=>`<div class="statrow"><span>${safe(s.displayValue??s.value??'-')}</span><div><div class="bar"><span style="width:${Math.max(0,Math.min(100,Number(s.value)||0))}%"></span><span style="width:${100-Math.max(0,Math.min(100,Number(s.value)||0))}%"></span></div></div><span>${safe(s.label||s.name||'')}</span></div>`).join('')}`).join('')}
+if(detailTab==='lineups'){let groups=d.boxscore?.players||[];if(!groups.length)return `<div class="empty">${tr('noLineup')}</div>`;return `<div class="lineups">${groups.map(g=>`<div class="lineup"><h4>${safe(g.team?.displayName||'')}</h4>${(g.statistics||[]).flatMap(s=>s.athletes||[]).map(p=>`<div class="player"><span>${safe(p.athlete?.displayName||p.athlete?.shortName||'')}</span><span class="muted">${safe(p.position?.abbreviation||p.jersey||'')}</span></div>`).join('')}</div>`).join('')}</div>`}
+if(detailTab==='commentary'){let plays=d.commentary?.items||d.plays||[];if(!plays.length)return `<div class="empty">${tr('noData')}</div>`;return plays.slice(0,70).map(p=>`<div class="player"><span>${safe(p.text||p.shortText||p.type?.text||'')}</span><span class="muted">${safe(p.clock?.displayValue||p.time||'')}</span></div>`).join('')}
+return ''}
+setLang('ar');loadScores();poll=setInterval(loadScores,60000);
+if ('serviceWorker' in navigator && location.protocol !== 'file:') { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('PWA offline support unavailable:', err))); }
+</script></body></html>
