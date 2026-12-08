@@ -149,14 +149,50 @@ body{background:radial-gradient(ellipse at 50% -18%,#1d5670 0,transparent 52%),r
 .datebar{background:#10283a;border:1px solid #29465e;border-radius:12px;padding:9px 12px;color:#b4cad8}.league{background:linear-gradient(150deg,#142c40,#102438);border-color:#2b4a60;box-shadow:0 9px 24px #020b1533}.leaguehead{background:linear-gradient(90deg,#173b4c,#17483e);border-color:#31566a}.match{border-color:#29445a}.match:hover{background:#1b3a4d}.match .time{font-size:11px}.home-section .empty,.empty{background:#102438;border-color:#2b4a60;color:#a9bdcc}.home-section-title{color:#eaf4fb}.home-section-title strong{color:#9fe9ce!important}.home-section-title small{color:#a6bacb}.source-note{color:#8eaabc}.footer{color:#8eaabc}
 @media(max-width:540px){.top{padding:10px}.status-tools{gap:5px}.clock{font-size:11px;padding:5px 6px}.status{font-size:10px}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{font-size:11px}}
 
+
+/* Standings & competition statistics workspace */
+.standings-tools{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 14px;padding:13px;background:linear-gradient(135deg,#16364a,#17483f);border:1px solid #326477;border-radius:16px;box-shadow:0 9px 24px #020b1540}
+.standings-tools label{font-size:12px;color:#c3d8e4;font-weight:700}
+.standings-tools select{width:100%;background:#0d2638;border:1px solid #3c687a;padding:12px;border-radius:11px;font-size:14px}
+.standings-subnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 13px}
+.standings-subnav button{padding:10px 5px;font-size:12px;background:#102d40;border-color:#31566a;color:#b9d1df}
+.standings-subnav button.active{background:linear-gradient(135deg,#176c56,#145d65);border-color:#39b88e;color:#effff8}
+.stat-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
+.stat-card{background:linear-gradient(145deg,#17364a,#122d3b);border:1px solid #31566a;border-radius:13px;padding:13px}
+.stat-card small{display:block;color:#a8c0ce;font-size:11px}.stat-card strong{display:block;font-size:23px;color:#9af0cf;margin-top:4px;font-variant-numeric:tabular-nums}
+.scorer-row{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:9px;padding:11px 13px;border-bottom:1px solid #29445a}
+.scorer-row:last-child{border-bottom:0}.scorer-rank{color:#8fb4c5;font-weight:800}.scorer-name{font-weight:700}.scorer-team{display:block;color:#9eb5c4;font-size:11px;margin-top:3px}.scorer-goals{font-weight:900;color:#9af0cf;background:#0d3d35;border:1px solid #286b59;border-radius:9px;padding:6px 10px}
+.standings-heading{font-size:14px;font-weight:800;margin:15px 3px 8px;color:#e5f4fb}
+/* Kora Live 10.0 — polished standings rows and compact club crests */
+.teamcell{min-width:160px!important;text-align:start!important}
+.teamcell-inner{display:inline-flex;align-items:center;gap:9px;min-width:0;max-width:230px;vertical-align:middle}
+.standings-crest{width:25px;height:25px;flex:0 0 25px;object-fit:contain;display:block;padding:2px;border-radius:7px;background:linear-gradient(145deg,#ffffff12,#ffffff04);border:1px solid #ffffff16;filter:drop-shadow(0 2px 3px #0005)}
+.standings-crest-fallback{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:7px;background:#1a3b4d;border:1px solid #31566a;font-size:13px}
+.teamcell-name{display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:185px;vertical-align:middle}
+#standings .league{box-shadow:0 12px 30px #020b1545;border-color:#31536a}
+#standings .leaguehead{padding:14px 15px;background:linear-gradient(105deg,#17445a,#17604c 78%,#174b54);letter-spacing:.1px}
+#standings .tablewrap{background:linear-gradient(180deg,#112a3d,#102438);scrollbar-width:thin;scrollbar-color:#42647b transparent}
+#standings table{min-width:600px;font-size:12px;border-collapse:separate;border-spacing:0}
+#standings thead th{position:sticky;top:0;z-index:1;background:#17364b;color:#c5dce9;font-size:11px;padding:12px 8px;border-bottom:1px solid #3a5b70}
+#standings tbody tr{transition:background .16s ease}
+#standings tbody tr:nth-child(even){background:#ffffff06}
+#standings tbody tr:hover{background:#1b4653}
+#standings tbody td{padding:10px 8px;border-bottom:1px solid #29465b;font-variant-numeric:tabular-nums}
+#standings tbody tr:last-child td{border-bottom:0}
+#standings td.rank{font-weight:800;color:#a8c4d5}
+#standings td.pts{color:#7df0bd;font-size:13px}
+#standings .standings-tools{background:linear-gradient(120deg,#153b51,#155044);border-color:#35677a}
+#standings .standings-subnav{background:#0d2435;border:1px solid #294b61;padding:5px;border-radius:14px}
+#standings .standings-subnav button{border:0;border-radius:10px}
+@media(max-width:540px){.standings-tools{padding:10px}.standings-subnav button{font-size:10px;padding:9px 3px}.stat-card strong{font-size:20px}.standings-crest,.standings-crest-fallback{width:23px;height:23px;flex-basis:23px}.teamcell-inner{gap:7px;max-width:205px}.teamcell-name{max-width:165px}}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="ball">⚽</div><div><h1 data-i="app">كورة لايف</h1><div class="sub" data-i="subtitle">نتائج ومواعيد كرة القدم</div><div class="credit">Developed by Diaa Eddin Qasim</div></div></div><div class="status-tools"><span class="clock" id="liveClock" aria-label="Current time">--:--:--</span><div class="status"><span class="dot"></span><span id="connection" data-i="connecting">جارٍ الاتصال…</span></div><button id="refresh" class="refresh-mini" title="Refresh" aria-label="Refresh">↻</button></div></header>
 <div class="toolbar"><select id="language" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option></select><div class="leaguefilters" id="leagueFilters"></div></div>
-<nav class="tabs" aria-label="Main navigation"><button class="active" data-view="matches">المباريات والنتائج</button><button data-view="standings">الترتيب</button><button data-view="favorites">المفضلة ★</button></nav>
+<nav class="tabs" aria-label="Main navigation"><button class="active" data-view="matches">المباريات والنتائج</button><button data-view="standings">الجداول والإحصائيات</button><button data-view="favorites">المفضلة ★</button></nav>
 <div class="datebar"><span id="today"></span><span id="updated" data-i="notUpdated">لم يتم التحديث بعد</span></div>
 <section id="matches"><div class="empty" data-i="loading">جارٍ تحميل المباريات…</div></section>
-<section id="standings" hidden></section><section id="favorites" hidden></section>
+<section id="standings" hidden><div class="standings-tools"><label for="competitionSelect" id="competitionLabel">اختر الدوري أو البطولة</label><select id="competitionSelect"></select></div><div class="standings-subnav"><button class="active" data-standtab="table">جدول الترتيب</button><button data-standtab="scorers">الهدافون</button><button data-standtab="stats">إحصائيات البطولة</button></div><div id="standingsContent"></div></section><section id="favorites" hidden></section>
 <div class="footer"><span data-i="footer">كورة لايف — تابع فريقك لحظة بلحظة</span><br>Developed with passion by <strong>Diaa Eddin Qasim</strong></div>
 </main>
 <div class="toast" id="toast"></div>
@@ -209,7 +245,7 @@ Object.assign(TEAM_NAMES,{
 });
 function teamName(team){let raw=team?.team?.displayName||team?.team?.name||team?.displayName||team?.name||'—';let n=TEAM_NAMES[raw];return n?(lang==='ar'?n.ar:lang==='de'?(n.de||raw):raw):raw}
 let favorites=[];try{favorites=JSON.parse(localStorage.getItem('kora_favorites')||'[]');if(!Array.isArray(favorites))favorites=[]}catch(e){favorites=[]}
-let lang='ar',selected='all',view='matches',events={},standings={},lastScores={},currentEvent=null,detailData=null,detailTab='summary',poll=null,activeSource='ESPN';
+let lang='ar',selected='all',view='matches',events={},standings={},leaders={},competitionStats={},standTab='table',lastScores={},currentEvent=null,detailData=null,detailTab='summary',poll=null,activeSource='ESPN';
 
 const $=id=>document.getElementById(id), tr=k=>T[lang][k]||k;
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -217,21 +253,20 @@ function renderLeagueFilters(){
  const box=$('leagueFilters');if(!box)return;
  const countLive=id=>id==='all'?LEAGUES.reduce((n,l)=>n+(events[l.id]||[]).filter(e=>status(e).cls==='live').length,0):(events[id]||[]).filter(e=>status(e).cls==='live').length;
  const chip=(id,label)=>`<button class="${selected===id?'active':''}" data-league="${id}">${label}${countLive(id)?` <span class="live-count">${countLive(id)}</span>`:''}</button>`;
- box.innerHTML=chip('all',lang==='ar'?'كل البطولات':lang==='de'?'Alle':'All')+
- LEAGUES.map(l=>chip(l.id,safe(l.name[lang]))).join('');
- box.querySelectorAll('[data-league]').forEach(btn=>btn.onclick=()=>{
-  selected=btn.dataset.league;renderLeagueFilters();render();
-  if(view==='standings'){loadStandings();renderStandings()}
- });
+ box.innerHTML=chip('all',lang==='ar'?'كل البطولات':lang==='de'?'Alle':'All')+LEAGUES.map(l=>chip(l.id,safe(l.name[lang]))).join('');
+ box.querySelectorAll('[data-league]').forEach(btn=>btn.onclick=()=>{selected=btn.dataset.league;renderLeagueFilters();render();});
 }
-function setLang(l){lang=l;document.documentElement.lang=l;renderLeagueFilters();document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(e=>{let k=e.dataset.i;if(T[l][k])e.textContent=T[l][k]});$('today').textContent=new Intl.DateTimeFormat(l==='ar'?'ar':l==='de'?'de-DE':'en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());render();if(view==='standings')renderStandings();if(view==='favorites')renderFavorites();if(currentEvent)renderDetails();}
+function renderCompetitionSelect(){const sel=$('competitionSelect');if(!sel)return;sel.innerHTML=LEAGUES.map(l=>`<option value="${l.id}" ${selected===l.id?'selected':''}>${safe(l.name[lang])}</option>`).join('');sel.value=LEAGUES.some(l=>l.id===selected)?selected:LEAGUES[0].id;if(!LEAGUES.some(l=>l.id===selected))selected=sel.value;}
+function setLang(l){lang=l;document.documentElement.lang=l;renderLeagueFilters();document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(e=>{let k=e.dataset.i;if(T[l][k])e.textContent=T[l][k]});$('today').textContent=new Intl.DateTimeFormat(l==='ar'?'ar':l==='de'?'de-DE':'en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());render();if(view==='standings'){renderCompetitionSelect();renderStandings()}if(view==='favorites')renderFavorites();if(currentEvent)renderDetails();}
 $('language').addEventListener('change',e=>setLang(e.target.value));
 $('today').textContent=new Intl.DateTimeFormat('ar',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
 renderLeagueFilters();
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));hideAllViews();if(view==='standings'){loadStandings();renderStandings()}if(view==='favorites')renderFavorites()});
-function updateClock(){const el=$('liveClock');if(el)el.textContent=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));hideAllViews();$('leagueFilters').style.display=view==='standings'?'none':'';if(view==='standings'){renderCompetitionSelect();loadCompetitionData();renderStandings()}if(view==='favorites')renderFavorites()});
+$('competitionSelect').addEventListener('change',e=>{selected=e.target.value;loadCompetitionData()});
+document.querySelectorAll('[data-standtab]').forEach(b=>b.onclick=()=>{standTab=b.dataset.standtab;document.querySelectorAll('[data-standtab]').forEach(x=>x.classList.toggle('active',x===b));renderStandings()});
+function updateClock(){const el=$('liveClock');if(el)el.textContent=new Intl.DateTimeFormat(lang==='ar'?'ar':lang==='de'?'de-DE':'en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())}
 updateClock();setInterval(updateClock,1000);
-$('refresh').onclick=()=>{loadScores();if(view==='standings')loadStandings()};
+$('refresh').onclick=()=>{loadScores();if(view==='standings')loadCompetitionData()};
 
 
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',4500)}
@@ -253,7 +288,7 @@ return `<article class="match">
 </article>`}
 
 function kickoff(ev){return new Date(ev.date||compOf(ev).date||0).getTime()}
-function localKickoff(ev){let d=new Date(kickoff(ev));return Number.isFinite(d.getTime())?new Intl.DateTimeFormat(lang==='ar'?'ar':lang==='de'?'de-DE':'en-GB',{timeZone:'Europe/Berlin',weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).format(d):'—'}
+function localKickoff(ev){let d=new Date(kickoff(ev));return Number.isFinite(d.getTime())?new Intl.DateTimeFormat(lang==='ar'?'ar':lang==='de'?'de-DE':'en-GB',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).format(d):'—'}
 function render(){
  let ids=selected==='all'?LEAGUES.map(x=>x.id):[selected],all=[];
  ids.forEach(id=>(events[id]||[]).forEach(ev=>all.push({ev,id})));
@@ -345,12 +380,81 @@ async function loadScores(){
   connection.textContent=lang==='ar'?`متصل • ${ok}/${LEAGUES.length} بطولة`:lang==='de'?`Verbunden • ${ok}/${LEAGUES.length} Wettbewerbe`:`Connected • ${ok}/${LEAGUES.length} competitions`;
   connection.parentElement.style.color=ok===LEAGUES.length?'#9cf0c6':'#e8ca73';
  }
- $('updated').textContent=tr('updated')+': '+new Date().toLocaleTimeString(lang==='ar'?'ar':lang==='de'?'de-DE':'en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'});
+ $('updated').textContent=tr('updated')+': '+new Date().toLocaleTimeString(lang==='ar'?'ar':lang==='de'?'de-DE':'en-GB',{hour:'2-digit',minute:'2-digit'});
  window.__koraLoading=false;
 }
-function flattenStandings(json){let rows=[];function walk(node){if(!node)return;if(Array.isArray(node)){node.forEach(walk);return}if(node.team||node.stats){rows.push(node);return}Object.values(node).forEach(v=>{if(typeof v==='object')walk(v)})}walk(json.children||json.standings||json);return rows}
-async function loadStandings(){let ids=selected==='all'?LEAGUES.map(x=>x.id):[selected];await Promise.all(ids.map(async id=>{try{standings[id]=await getJSON(LEAGUES.find(l=>l.id===id).stand)}catch(e){standings[id]=null}}));renderStandings()}
+function flattenStandings(json){let rows=[];function walk(node){if(!node)return;if(Array.isArray(node)){node.forEach(walk);return}if(node.team||node.stats){rows.push(node);return}Object.values(node).forEach(v=>{if(v&&typeof v==='object')walk(v)})}walk(json.children||json.standings||json);return rows}
+async function loadCompetitionData(){const id=selected;if(!id)return;standings[id]=standings[id]||null;leaders[id]=leaders[id]||null;renderStandings();await Promise.all([loadStandingsOne(id),loadLeadersOne(id)]);if(selected===id&&view==='standings')renderStandings()}
+async function loadStandingsOne(id){try{const league=LEAGUES.find(l=>l.id===id);let data=await getJSON(league.stand);standings[id]=data&&Object.keys(data).length?data:null}catch(e){standings[id]=null}}
+async function expandLeaderRefs(node,depth=0,seen=new Set()){
+ if(depth>3||!node||typeof node!=='object')return node;
+ if(Array.isArray(node)){return Promise.all(node.map(v=>expandLeaderRefs(v,depth,seen)))}
+ const out={...node};
+ if(typeof out.$ref==='string'&&!out.athlete&&!out.player){const ref=out.$ref;if(!seen.has(ref)){seen.add(ref);try{const fetched=await getJSON(ref);return await expandLeaderRefs({...out,...fetched},depth+1,seen)}catch(e){return out}}}
+ const keys=Object.keys(out).filter(k=>k!=='links'&&k!=='$ref');
+ await Promise.all(keys.map(async k=>{const v=out[k];if(v&&typeof v==='object')out[k]=await expandLeaderRefs(v,depth+1,seen)}));
+ return out;
+}
+async function loadLeadersOne(id){
+ const league=LEAGUES.find(l=>l.id===id);if(!league){leaders[id]=null;return}
+ const yr=new Date().getFullYear();
+ const urls=[
+  `https://sports.core.api.espn.com/v2/sports/soccer/leagues/${league.slug}/seasons/${yr}/types/1/leaders?limit=50`,
+  `https://sports.core.api.espn.com/v2/sports/soccer/leagues/${league.slug}/leaders?limit=50`,
+  `https://site.api.espn.com/apis/site/v2/sports/soccer/${league.slug}/leaders`
+ ];
+ for(const url of urls){try{const data=await getJSON(url);if(data&&Object.keys(data).length){const expanded=await expandLeaderRefs(data);if(collectLeaderRows(expanded).length){leaders[id]=expanded;return}}}catch(e){}}
+ leaders[id]=null;
+}
 function statValue(row,names){let stats=row.stats||[];for(let s of stats)if(names.includes(s.name)||names.includes(s.abbreviation))return s.displayValue??s.value;return '-'}
-function renderStandings(){let ids=selected==='all'?LEAGUES.map(x=>x.id):[selected],out='';ids.forEach(id=>{let l=LEAGUES.find(x=>x.id===id),raw=standings[id],rows=raw?flattenStandings(raw):[];out+=`<section class="league"><div class="leaguehead">${l.kind==='cup'?'🏆':l.kind==='continental'?'🌍':l.kind==='national'?'🌐':'⚽'} ${safe(l.name[lang])}</div>`;if(!rows.length){out+=`<div class="empty">${tr('standUnavailable')}</div>`}else{out+=`<div class="tablewrap"><table><thead><tr><th>#</th><th>${lang==='ar'?'الفريق':lang==='de'?'Team':'Team'}</th><th>${tr('played')}</th><th>${tr('won')}</th><th>${tr('drawn')}</th><th>${tr('lost')}</th><th>${tr('gf')}</th><th>${tr('ga')}</th><th>${tr('gd')}</th><th>${tr('pts')}</th></tr></thead><tbody>`;rows.forEach((r,i)=>{let t=r.team||{},s=r.stats||[],v=n=>statValue(r,n);out+=`<tr><td class="rank">${i+1}</td><td class="teamcell">${t.logo?`<img src="${safe(t.logo)}" alt="">`:''}${safe(teamName({team:t}))}</td><td>${v(['gamesPlayed','GP'])}</td><td>${v(['wins','W'])}</td><td>${v(['ties','draws','D'])}</td><td>${v(['losses','L'])}</td><td>${v(['pointsFor','GF'])}</td><td>${v(['pointsAgainst','GA'])}</td><td>${v(['pointDifferential','GD'])}</td><td class="pts">${v(['points','PTS'])}</td></tr>`});out+='</tbody></table></div>'}out+='</section>'});$('standings').innerHTML=out}
-setLang('ar');loadScores();poll=setInterval(loadScores,60000);
+function standingsTeamLogo(team){
+ const candidates=[team?.logo,team?.logos?.[0]?.href,team?.logos?.[0]?.url,team?.logos?.[0]?.src,team?.team?.logo,team?.team?.logos?.[0]?.href];
+ const url=candidates.find(v=>typeof v==='string'&&/^https?:\/\//i.test(v));
+ return url||'';
+}
+function standingsCrest(team){
+ const url=standingsTeamLogo(team);
+ return url?`<img class="standings-crest" src="${safe(url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'standings-crest-fallback',textContent:'⚽'}))">`:`<span class="standings-crest-fallback" aria-hidden="true">⚽</span>`;
+}
+function collectLeaderRows(raw){
+ if(!raw)return [];
+ let roots=[];
+ const cats=Array.isArray(raw.categories)?raw.categories:Array.isArray(raw.leaders)?raw.leaders:null;
+ if(cats){const goalCats=cats.filter(c=>/goal|scoring/i.test(String(c.name||c.displayName||c.abbreviation||''))&&!/own goal/i.test(String(c.name||c.displayName||'')));roots=goalCats.length?goalCats:cats.slice(0,1)}else roots=[raw];
+ const found=[],seen=new Set();
+ function walk(o,teamHint=''){
+  if(!o||typeof o!=='object')return;
+  if(Array.isArray(o)){o.forEach(x=>walk(x,teamHint));return}
+  const athlete=o.athlete||o.player||o.athleteData;
+  if(athlete&&typeof athlete==='object'){
+   const name=athlete.displayName||athlete.fullName||athlete.name||o.name;
+   const statObj=o.statistics||o.stats||{};let goals=o.value??o.displayValue??o.rankValue;
+   if(goals===undefined&&Array.isArray(statObj)){const g=statObj.find(x=>/goal/i.test(String(x.name||x.abbreviation||x.displayName||'')));goals=g?.displayValue??g?.value}
+   if(goals===undefined&&statObj&&typeof statObj==='object'&&!Array.isArray(statObj)){goals=statObj.goals??statObj.totalGoals}
+   if(name&&goals!==undefined&&!seen.has(name)){seen.add(name);found.push({name,team:o.team?.displayName||athlete.team?.displayName||teamHint||'',goals:Number(String(goals).replace(/[^0-9.]/g,''))||goals})}
+  }
+  const nextTeam=o.team?.displayName||teamHint;
+  Object.entries(o).forEach(([k,v])=>{if(v&&typeof v==='object'&&!['athlete','player','athleteData'].includes(k))walk(v,nextTeam)})
+ }
+ roots.forEach(r=>walk(r));
+ return found.sort((a,b)=>(Number(b.goals)||0)-(Number(a.goals)||0)).slice(0,20)
+}
+function computeCompetitionStats(id,rows){const games=rows.reduce((n,r)=>n+(Number(statValue(r,['gamesPlayed','GP']))||0),0);const gf=rows.reduce((n,r)=>n+(Number(statValue(r,['pointsFor','GF']))||0),0);const teams=rows.length;const points=rows.reduce((n,r)=>n+(Number(statValue(r,['points','PTS']))||0),0);return {teams,teamGames:games,played:Math.round(games/2),goals:gf,avg:games?((gf/games)*2).toFixed(2):'—',points}}
+function renderStandings(){const id=selected,league=LEAGUES.find(l=>l.id===id),raw=standings[id],rows=raw?flattenStandings(raw):[],content=$('standingsContent');if(!league||!content)return;document.querySelector('[data-standtab=table]').textContent=lang==='ar'?'جدول الترتيب':lang==='de'?'Tabelle':'Table';document.querySelector('[data-standtab=scorers]').textContent=lang==='ar'?'الهدافون':lang==='de'?'Torschützen':'Top scorers';document.querySelector('[data-standtab=stats]').textContent=lang==='ar'?'إحصائيات البطولة':lang==='de'?'Wettbewerbsstatistik':'Competition stats';$('competitionLabel').textContent=lang==='ar'?'اختر الدوري أو البطولة':lang==='de'?'Liga oder Wettbewerb wählen':'Choose league or competition';let out='';
+ if(standTab==='table'){
+  out=`<div class="league"><div class="leaguehead">${league.kind==='cup'?'🏆':league.kind==='continental'?'🌍':league.kind==='national'?'🌐':'⚽'} ${safe(league.name[lang])}<small>${rows.length?rows.length+' '+(lang==='ar'?'فريق':'teams'):''}</small></div>`;
+  if(!rows.length)out+=`<div class="empty">${lang==='ar'?'جدول الترتيب غير متاح لهذه البطولة من مصدر البيانات حالياً.':'Standings are not currently provided for this competition.'}</div>`;
+  else{out+=`<div class="tablewrap"><table><thead><tr><th>#</th><th>${lang==='ar'?'الفريق':'Team'}</th><th>${tr('played')}</th><th>${tr('won')}</th><th>${tr('drawn')}</th><th>${tr('lost')}</th><th>${tr('gf')}</th><th>${tr('ga')}</th><th>${tr('gd')}</th><th>${tr('pts')}</th></tr></thead><tbody>`;rows.forEach((r,i)=>{let t=r.team||{},v=n=>statValue(r,n);out+=`<tr><td class="rank">${i+1}</td><td class="teamcell"><span class="teamcell-inner">${standingsCrest(t)}<span class="teamcell-name">${safe(teamName({team:t}))}</span></span></td><td>${v(['gamesPlayed','GP'])}</td><td>${v(['wins','W'])}</td><td>${v(['ties','draws','D'])}</td><td>${v(['losses','L'])}</td><td>${v(['pointsFor','GF'])}</td><td>${v(['pointsAgainst','GA'])}</td><td>${v(['pointDifferential','GD'])}</td><td class="pts">${v(['points','PTS'])}</td></tr>`});out+='</tbody></table></div>'}out+='</div>';
+ }else if(standTab==='scorers'){
+  const list=collectLeaderRows(leaders[id]);out=`<div class="league"><div class="leaguehead">🥇 ${lang==='ar'?'هدافو':'Top scorers —'} ${safe(league.name[lang])}</div>`;
+  if(!list.length)out+=`<div class="empty">${lang==='ar'?'قائمة الهدافين غير متاحة حالياً من مزوّد البيانات لهذه البطولة.':'Top-scorer data is not currently supplied for this competition.'}</div>`;
+  else list.forEach((p,i)=>out+=`<div class="scorer-row"><span class="scorer-rank">${i+1}</span><span class="scorer-name">${safe(p.name)}<small class="scorer-team">${safe(p.team||'')}</small></span><span class="scorer-goals">${safe(p.goals)}</span></div>`);out+='</div>';
+ }else{
+  const stats=computeCompetitionStats(id,rows);out=`<div class="league"><div class="leaguehead">📊 ${lang==='ar'?'إحصائيات':'Statistics'} — ${safe(league.name[lang])}</div>`;
+  if(!rows.length)out+=`<div class="empty">${lang==='ar'?'لا تتوفر إحصائيات مجمّعة لهذه البطولة حالياً؛ المصدر لم يرسل جدولاً يمكن الاعتماد عليه.':'No reliable competition-wide statistics are available from the provider right now.'}</div>`;
+  else out+=`<div class="stat-cards"><div class="stat-card"><small>${lang==='ar'?'عدد الفرق':'Teams'}</small><strong>${stats.teams}</strong></div><div class="stat-card"><small>${lang==='ar'?'المباريات المحتسبة من الجدول':'Team appearances / 2'}</small><strong>${stats.played}</strong></div><div class="stat-card"><small>${lang==='ar'?'الأهداف المسجلة':'Goals scored'}</small><strong>${stats.goals}</strong></div><div class="stat-card"><small>${lang==='ar'?'معدل الأهداف لكل مباراة':'Goals per match'}</small><strong>${stats.avg}</strong></div></div><div class="source-note">${lang==='ar'?'محسوبة من بيانات جدول الترتيب التي أرسلها ESPN؛ قد لا تشمل مباريات لم تدخل بعد في الجدول.':'Calculated from ESPN standings data; recently played matches may not yet be reflected.'}</div>`;out+='</div>';
+ }
+ content.innerHTML=out;
+}
+setLang('ar');renderCompetitionSelect();loadScores();poll=setInterval(loadScores,60000);
 </script></body></html>
